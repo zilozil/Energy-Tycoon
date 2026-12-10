@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy Tycoon</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand"><span class="bolt">⚡</span> Energy Tycoon</div>
+  <div class="money-box">
+    <div id="money" class="money">$0</div>
+    <div id="pps" class="pps">$0/sec</div>
+  </div>
+  <div class="cores-box" id="coresBox" title="Unspent Power Cores each grant +2% global production">
+    <span class="core-icon">🔮</span><span id="cores">0</span> <span class="core-label">Cores</span>
+  </div>
+</header>
+
+<div id="clickRow">
+  <button id="clickBtn" title="Manually generate power: +5 seconds of production (boosted by Union Training)">🔧 Crank the Turbine</button>
+  <div class="buy-row">
+    <span>Buy amount:</span>
+    <div class="seg" id="buySeg">
+      <button data-buy="1" class="on">1</button>
+      <button data-buy="10">10</button>
+      <button data-buy="100">100</button>
+      <button data-buy="max">Max</button>
+    </div>
+  </div>
+</div>
+
+<nav id="tabs">
+  <button data-tab="gens" class="on">🏗️ Generators</button>
+  <button data-tab="upgrades">🧰 Upgrades</button>
+  <button data-tab="prestige" id="prestigeTabBtn">🔮 Prestige</button>
+  <button data-tab="achievements">🏆 Achievements</button>
+  <button data-tab="stats">📊 Stats</button>
+  <button data-tab="settings">⚙️ Settings</button>
+</nav>
+
+<main>
+  <section id="tab-gens" class="tab on"></section>
+  <section id="tab-upgrades" class="tab">
+    <h2>Global Upgrades</h2>
+    <p class="hint">These upgrades apply to every generator. They reset when you Prestige — perks do not.</p>
+    <div id="upgradeList" class="card-list"></div>
+  </section>
+  <section id="tab-prestige" class="tab">
+    <h2>Prestige — Rebuild the Grid</h2>
+    <div class="prestige-panel">
+      <p>Shut everything down and rebuild from scratch to extract <b>Power Cores 🔮</b> from your lifetime earnings this run.</p>
+      <p class="hint">Cores are spendable: every <b>unspent</b> core grants +2% global production, and they buy permanent perks below. Balance hoarding against spending.</p>
+      <div class="prestige-stats">
+        <div>Earned this run: <b id="preRun">$0</b></div>
+        <div>Requirement: <b>$1 T</b> earned this run</div>
+        <div>Cores on prestige: <b id="preGain">0</b> 🔮</div>
+        <div>Prestiges: <b id="preCount">0</b></div>
+      </div>
+      <button id="prestigeBtn">⚡ REBUILD THE GRID</button>
+    </div>
+    <h2>Permanent Perks</h2>
+    <p class="hint">Perks never reset. Costs are in Power Cores.</p>
+    <div id="perkList" class="card-list"></div>
+  </section>
+  <section id="tab-achievements" class="tab">
+    <h2>Achievements</h2>
+    <p class="hint">Each achievement grants a permanent <b>+1%</b> global production bonus.</p>
+    <div id="achSummary" class="hint"></div>
+    <div id="achList" class="ach-grid"></div>
+  </section>
+  <section id="tab-stats" class="tab">
+    <h2>Statistics</h2>
+    <div id="statsList" class="stats-grid"></div>
+    <h2>Production Breakdown</h2>
+    <div id="prodBreakdown"></div>
+  </section>
+  <section id="tab-settings" class="tab">
+    <h2>Settings</h2>
+    <div class="settings-box">
+      <label>Number notation:
+        <select id="notationSel">
+          <option value="suffix">Named (K, M, B, T, Qa...)</option>
+          <option value="sci">Scientific (1.23e9)</option>
+        </select>
+      </label>
+      <div class="btn-row">
+        <button id="saveBtn">💾 Save now</button>
+        <button id="exportBtn">📤 Export save</button>
+        <button id="importBtn">📥 Import save</button>
+        <button id="resetBtn" class="danger">🗑️ Hard reset</button>
+      </div>
+      <p class="hint">The game autosaves every 15 seconds and when you close the tab. Offline production runs at your Offline Efficiency (base 50%, upgradable) for up to 24 hours.</p>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="btn-row">
+      <button id="modalOk" class="primary">OK</button>
+      <button id="modalCancel">Cancel</button>
+    </div>
+    <textarea id="modalText" class="hidden" rows="6" spellcheck="false"></textarea>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script src="game.js"></script>
+</body>
+</html>
